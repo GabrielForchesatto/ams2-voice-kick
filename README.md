@@ -6,11 +6,23 @@ Kick a driver from your Automobilista 2 dedicated server by voice, without takin
 
 > **It only works with a dedicated server that you host** (*Automobilista 2 - Dedicated Server*, on Steam). It does not work in lobbies created from the game's menu, nor on someone else's server: the kick is done by an addon that runs inside the server.
 
-![Voice screen in AMS2 Hub](docs/img/tela-no-hub.png)
+Commands and interface are in Brazilian Portuguese.
 
-*The same feature inside [AMS2 Hub](https://github.com/GabrielForchesatto/ams2-hub), with invented drivers. This separate program has its own, simpler window. Commands and interface are in Brazilian Portuguese.*
+## The problem
 
-## What I built and why
+When a driver is ruining the race, the organiser has to open the lobby menu and find the name. If the organiser is also racing, that means letting go of the wheel.
+
+## The solution
+
+Say it. A short phrase and the driver's name, and the driver leaves.
+
+## How I built it
+
+Two parts work together. On the PC, a program listens to the microphone and recognises speech without internet; its vocabulary is made only of the names in the lobby at that moment, so ordinary conversation does not kick anyone. In the server, a small Lua addon does the kicking. The server does not let addons open network connections, so the two exchange text files: the program writes the request, the addon checks number and name, kicks and answers.
+
+The hard part was the nicknames, which are not normal words. That is why there are aliases and training with your own voice.
+
+## What it does
 
 | What | Why |
 |---|---|
@@ -49,6 +61,10 @@ The driver list shows this before the race: the **Como falar** (how to say it) c
 2. **Give it an alias** in `config.ini`, under `[apelidos]`: `bravo = xX_Br4b0`. You say "bravo".
 
 Training does not solve every case. In the self-test, "trovik" kept failing even after being recorded; for a name like this, use an alias. So far I have tested training only with a synthetic voice, not in a race. Record it with the same microphone you use in the race.
+
+The screen below is the version inside [AMS2 Hub](https://github.com/GabrielForchesatto/ams2-hub); this separate program has the same list in a simpler window. The second column is what to say: "xX_Br4b0_Xx" has the alias "bravo". The organiser cannot be kicked, and **Gravar minha voz** starts the training.
+
+![List of invented drivers and how to say each name](docs/img/tela-no-hub.png)
 
 ## What Reiza could bring to the base game
 

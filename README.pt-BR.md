@@ -6,11 +6,21 @@ Expulse um piloto do seu servidor dedicado de Automobilista 2 pela voz, sem tira
 
 > **Só funciona com um servidor dedicado hospedado por você** (*Automobilista 2 - Dedicated Server*, na Steam). Não funciona em lobby criado pelo menu do jogo, nem no servidor de outra pessoa: quem expulsa é um addon que roda dentro do servidor.
 
-![Tela da voz no AMS2 Hub](docs/img/tela-no-hub.png)
+## O problema
 
-*A mesma função dentro do [AMS2 Hub](https://github.com/GabrielForchesatto/ams2-hub), com pilotos inventados. Este programa separado tem a própria janela, mais simples.*
+Quando um piloto está estragando a corrida, quem organiza precisa abrir o menu do lobby e achar o nome. Se quem organiza também está correndo, isso significa largar o volante.
 
-## O que fiz e por quê
+## A solução
+
+Falar. Uma frase curta e o nome do piloto, e ele sai.
+
+## Como construí
+
+São duas partes trabalhando juntas. No PC, um programa ouve o microfone e reconhece a fala sem internet; o vocabulário dele é feito só dos nomes que estão no lobby naquele momento, então uma conversa comum não expulsa ninguém. No servidor, um pequeno addon Lua faz a expulsão. O servidor não deixa um addon abrir conexão de rede, então os dois trocam arquivos de texto: o programa grava o pedido, o addon confere número e nome, expulsa e responde.
+
+O difícil foram os nicks, que não são palavras normais. Por isso existem os apelidos e o treino com a própria voz.
+
+## O que ele faz
 
 | O quê | Por quê |
 |---|---|
@@ -49,6 +59,10 @@ A lista de pilotos mostra isso antes da corrida: a coluna **Como falar** traz o 
 2. **Dar um apelido** no `config.ini`, em `[apelidos]`: `bravo = xX_Br4b0`. Você fala "bravo".
 
 O treino não resolve todos os casos. No autoteste, "trovik" continuou falhando mesmo depois de gravado; para um nome assim, use um apelido. Até agora só testei o treino com voz sintética, não numa corrida. Grave com o mesmo microfone que você usa na corrida.
+
+A tela abaixo é a da versão que fica no [AMS2 Hub](https://github.com/GabrielForchesatto/ams2-hub); este programa separado tem a mesma lista numa janela mais simples. A segunda coluna é o que dizer: "xX_Br4b0_Xx" tem o apelido "bravo". O organizador não pode ser expulso, e **Gravar minha voz** começa o treino.
+
+![Lista de pilotos inventados e como falar cada nome](docs/img/tela-no-hub.png)
 
 ## O que a Reiza poderia levar para o jogo base
 
