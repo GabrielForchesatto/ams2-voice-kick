@@ -8,19 +8,15 @@ Kick a driver from your Automobilista 2 dedicated server by voice, without takin
 
 Commands and interface are in Brazilian Portuguese.
 
-## The problem
+## How it started
 
-When a driver is ruining the race, the organiser has to open the lobby menu and find the name. If the organiser is also racing, that means letting go of the wheel.
+On my server, the organiser is also racing. When someone is ruining the race, opening the lobby menu and looking for a name in the middle of a corner is a good way to become the next incident. So I say it out loud.
 
-## The solution
+The first worry was kicking someone by accident. The program only knows the names of whoever is in the lobby, and only acts on the exact phrase. In the tests, "I'm going to kick Hugo if he hits me again" did nothing, which is just as well.
 
-Say it. A short phrase and the driver's name, and the driver leaves.
+Then there were the nicknames. In one of our lobbies, 6 of the 15 were not recognised, because "xX_Br4b0_Xx" is not a word in any language. For those there are aliases and training with your own voice.
 
-## How I built it
-
-Two parts work together. On the PC, a program listens to the microphone and recognises speech without internet; its vocabulary is made only of the names in the lobby at that moment, so ordinary conversation does not kick anyone. In the server, a small Lua addon does the kicking. The server does not let addons open network connections, so the two exchange text files: the program writes the request, the addon checks number and name, kicks and answers.
-
-The hard part was the nicknames, which are not normal words. That is why there are aliases and training with your own voice.
+The kick itself is done by a small addon inside the server. The server does not let an addon open a network connection, so the two talk through text files: the program writes who should leave, the addon checks the number and the name, kicks and writes back what happened.
 
 ## What it does
 

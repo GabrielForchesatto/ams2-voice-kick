@@ -6,19 +6,15 @@ Expulse um piloto do seu servidor dedicado de Automobilista 2 pela voz, sem tira
 
 > **Só funciona com um servidor dedicado hospedado por você** (*Automobilista 2 - Dedicated Server*, na Steam). Não funciona em lobby criado pelo menu do jogo, nem no servidor de outra pessoa: quem expulsa é um addon que roda dentro do servidor.
 
-## O problema
+## Como começou
 
-Quando um piloto está estragando a corrida, quem organiza precisa abrir o menu do lobby e achar o nome. Se quem organiza também está correndo, isso significa largar o volante.
+No meu servidor, quem organiza também está correndo. Quando alguém estraga a corrida, abrir o menu do lobby e procurar um nome no meio de uma curva é um bom jeito de virar o próximo incidente. Então eu falo.
 
-## A solução
+A primeira preocupação foi não expulsar ninguém sem querer. O programa só conhece os nomes de quem está no lobby, e só age com a frase exata. Nos testes, "vou expulsar o Hugo se ele bater de novo" não fez nada, e ainda bem.
 
-Falar. Uma frase curta e o nome do piloto, e ele sai.
+Depois vieram os nicks. Num dos nossos lobbies, 6 dos 15 não eram reconhecidos, porque "xX_Br4b0_Xx" não é palavra em língua nenhuma. Para esses existem os apelidos e o treino com a própria voz.
 
-## Como construí
-
-São duas partes trabalhando juntas. No PC, um programa ouve o microfone e reconhece a fala sem internet; o vocabulário dele é feito só dos nomes que estão no lobby naquele momento, então uma conversa comum não expulsa ninguém. No servidor, um pequeno addon Lua faz a expulsão. O servidor não deixa um addon abrir conexão de rede, então os dois trocam arquivos de texto: o programa grava o pedido, o addon confere número e nome, expulsa e responde.
-
-O difícil foram os nicks, que não são palavras normais. Por isso existem os apelidos e o treino com a própria voz.
+Quem expulsa é um pequeno addon dentro do servidor. O servidor não deixa um addon abrir conexão de rede, então os dois conversam por arquivos de texto: o programa escreve quem deve sair, o addon confere o número e o nome, expulsa e responde o que aconteceu.
 
 ## O que ele faz
 
