@@ -1,0 +1,9 @@
+1001	Organizador	1
+1002	Lobo Azul	0
+1003	Carla Nogueira	0
+1004	BetoFaisca77	0
+1005	M. Andrade	0
+1006	xX_Br4b0	0
+1007	Nina Prado	0
+1008	J. Bastos	0
+#fim

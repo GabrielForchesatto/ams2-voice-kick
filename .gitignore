@@ -1,0 +1,7 @@
+*.exe
+*.dll
+modelo/
+vozes/
+teste/
+config.ini
+voz.log
