@@ -21,7 +21,7 @@ Kicking a driver during the race means opening the lobby menu. With this program
 | **Only names in the lobby** | The vocabulary is built from the current driver list, and only the full phrase triggers the kick |
 | **How to say each nickname** | The program splits nicknames into words, reads numbers as words and accepts aliases |
 | **Recordings of your own voice** | For nicknames the speech model does not know, with three recordings per name |
-| **Protected names** | The organiser cannot be kicked |
+| **Protected names** | Whoever is in `protegidos`, in `config.ini`, cannot be kicked. The list starts empty |
 | **Lua addon** | Receives the request through a text file, checks number and name, kicks and answers |
 
 In the self-test, with a synthetic voice and 32 invented nicknames, it decided right in 49 of 51 sentences, with and without background noise, and never kicked the wrong person. The two misses were the same nickname, "trovik", which the speech model does not know.
@@ -63,11 +63,19 @@ The screen below is the version inside [AMS2 Hub](https://github.com/GabrielForc
 3. Temporary bans in the Lua API. After `KickMember` the driver can come right back, and a timed ban was found only in the HTTP API.
 4. A documented way for a Lua addon to talk to an outside program, so nobody has to exchange text files.
 
+## Before you start: the dedicated server
+
+The dedicated server is a separate application from the game. With only Automobilista 2 installed, the folders used here do not exist.
+
+1. In Steam, open the **Library**, switch **Games** to **Tools** in the list filter, search for **Automobilista 2 - Dedicated Server** and install it. It takes about 16 MB.
+2. To open its folder, right-click the name and choose **Manage › Browse local files**. The default is `C:\Program Files (x86)\Steam\steamapps\common\Automobilista 2 - Dedicated Server`.
+3. It comes without a configuration file. Copy `config_sample\server_game_controlled.cfg` to the main folder and rename it to `server.cfg`. In that sample the track is chosen in the lobby; in `server_rotate_events.cfg`, the server chooses it.
+
 ## Download
 
 In [Releases](https://github.com/GabrielForchesatto/ams2-voice-kick/releases/latest):
 
-- `AMS2VozExpulsar-1.0.zip`: ready to use, with the speech model and the addon. Recommended.
+- `AMS2VozExpulsar-1.0.1.zip`: ready to use, with the speech model and the addon. Recommended.
 - `AMS2VozExpulsar.exe`: the program only. It needs the `modelo` folder and the DLLs from the zip next to it.
 - `Source code (zip)`: the whole project.
 
@@ -77,7 +85,7 @@ Windows 10 or 11. The .exe is not signed, so SmartScreen may warn on first run: 
 
 1. Copy `lua\voz_expulsar` to the server's `lua` folder and create the folder `lua_output\voz_expulsar`.
 2. In `server.cfg`: `enableLuaApi : true` and add `"voz_expulsar"` to `luaApiAddons`. Restart the server.
-3. Open `AMS2VozExpulsar.exe`. The icon stays near the clock; double-click it for the window. On first run it creates `config.ini`: check the server folder there.
+3. Open `AMS2VozExpulsar.exe`. The icon stays near the clock; double-click it for the window. On first run it creates `config.ini`: check the server folder there and add your own name to `protegidos`, so that you are not kicked by mistake.
 4. Type "claude expulsar" and a name in **Simular frase** to test. That does not kick anyone.
 
 ## Samples

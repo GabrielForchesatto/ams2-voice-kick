@@ -19,7 +19,7 @@ Expulsar um piloto durante a corrida exige abrir o menu do lobby. Com este progr
 | **Só nomes do lobby** | O vocabulário é montado com a lista atual de pilotos, e só a frase completa aciona a expulsão |
 | **Como falar cada nick** | O programa separa o nick em palavras, lê os números por extenso e aceita apelidos |
 | **Gravação da própria voz** | Para nicks que o modelo de voz não conhece, com três gravações por nome |
-| **Nomes protegidos** | O organizador não pode ser expulso |
+| **Nomes protegidos** | Quem está em `protegidos`, no `config.ini`, não pode ser expulso. A lista vem vazia |
 | **Addon Lua** | Recebe o pedido por um arquivo de texto, confere número e nome, expulsa e responde |
 
 No autoteste, com voz sintética e 32 nicks inventados, ele decidiu certo em 49 de 51 frases, com e sem ruído de fundo, e nunca expulsou a pessoa errada. Os dois erros foram com o mesmo nick, "trovik", que o modelo de voz não conhece.
@@ -61,11 +61,19 @@ A tela abaixo é a da versão que fica no [AMS2 Hub](https://github.com/GabrielF
 3. Banimento temporário na API Lua. Depois do `KickMember` o piloto pode voltar na hora, e o banimento com tempo só foi encontrado na API HTTP.
 4. Um jeito documentado de um addon Lua conversar com um programa de fora, para ninguém precisar trocar arquivos de texto.
 
+## Antes de começar: o servidor dedicado
+
+O servidor dedicado é um aplicativo separado do jogo. Quem tem só o Automobilista 2 instalado não tem as pastas usadas aqui.
+
+1. Na Steam, abra a **Biblioteca**, troque **Jogos** por **Ferramentas** no filtro da lista, procure **Automobilista 2 - Dedicated Server** e instale. São cerca de 16 MB.
+2. Para abrir a pasta dele, clique com o botão direito no nome e escolha **Gerenciar › Explorar arquivos locais**. O padrão é `C:\Program Files (x86)\Steam\steamapps\common\Automobilista 2 - Dedicated Server`.
+3. Ele vem sem o arquivo de configuração. Copie `config_sample\server_game_controlled.cfg` para a pasta principal e mude o nome para `server.cfg`. Nesse modelo, a pista é escolhida no lobby; em `server_rotate_events.cfg`, é o servidor que escolhe.
+
 ## Download
 
 Em [Releases](https://github.com/GabrielForchesatto/ams2-voice-kick/releases/latest):
 
-- `AMS2VozExpulsar-1.0.zip`: pronto para usar, com o modelo de voz e o addon. É o recomendado.
+- `AMS2VozExpulsar-1.0.1.zip`: pronto para usar, com o modelo de voz e o addon. É o recomendado.
 - `AMS2VozExpulsar.exe`: só o programa. Precisa da pasta `modelo` e das DLLs do zip ao lado dele.
 - `Source code (zip)`: o projeto inteiro.
 
@@ -75,7 +83,7 @@ Windows 10 ou 11. O .exe não tem assinatura digital, então o SmartScreen pode 
 
 1. Copie `lua\voz_expulsar` para a pasta `lua` do servidor e crie a pasta `lua_output\voz_expulsar`.
 2. No `server.cfg`: `enableLuaApi : true` e inclua `"voz_expulsar"` em `luaApiAddons`. Reinicie o servidor.
-3. Abra o `AMS2VozExpulsar.exe`. O ícone fica perto do relógio; dois cliques abrem a janela. Na primeira vez ele cria o `config.ini`: confira ali a pasta do servidor.
+3. Abra o `AMS2VozExpulsar.exe`. O ícone fica perto do relógio; dois cliques abrem a janela. Na primeira vez ele cria o `config.ini`: confira ali a pasta do servidor e inclua o seu nome em `protegidos`, para não ser expulso por engano.
 4. Digite "claude expulsar" e um nome em **Simular frase** para testar. Isso não expulsa ninguém.
 
 ## Amostras
